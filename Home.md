@@ -45,6 +45,7 @@ To build a de novo assembly use **de_novo_trans_pipeline.py, trinity_pipe-py, in
 A classic RNA-seq pre-processing with **transcriptomic_pipeline.py**
 
 The WGCNA script are adapted from Langfelder and Horvath (https://horvath.genetics.ucla.edu/html/CoexpressionNetwork/Rpackages/WGCNA/Tutorials/)
+
 **WGCNA analysis**
 
 Input files are the featureCounts files for **WCGNA_preprocessing_ComBat_seq_vst_table.R**
