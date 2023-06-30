@@ -40,14 +40,21 @@ https://github.com/BaselAbujamous/clust
 
 **Analysis:**
 
-To build a de novo assembly use **de_novo_trans_pipeline.py, trinity_pipe-py, interproscan_launcher.py** to uncover and annotate genes not present in the reference genome. Require SILVA database to remove rRNA, in our case the P.viticola genome and the Vitis vinifera genome as blacklist
+To build a de novo assembly use **de_novo_trans_pipeline.py, trinity_pipe-py, interproscan_launcher.py** to uncover and annotate genes not present in the reference genome. Require SILVA database to remove rRNA, in our case in addition the P.viticola genome and the Vitis vinifera genome; these three files were concatenate using python to form a **blacklist**.
 
-A classic RNA-seq data pre-processing with **transcriptomic_pipeline.py**
+A classic RNA-seq pre-processing with **transcriptomic_pipeline.py**
 
-Followed by an WGCNA analysis, input files are the featureCounts files for **WCGNA_preprocessing_ComBat_seq_vst_table.R** then input from last script , you will also need so info files for trait associated experiment. Depending if it single or multi cultivar experiment : **WGCNA_network_building_exploration.R** or **WGCNA_consensus_network_building_exploration.R**)
+The WGCNA script are adapted from Langfelder and Horvath (https://horvath.genetics.ucla.edu/html/CoexpressionNetwork/Rpackages/WGCNA/Tutorials/)
+**WGCNA analysis**
+
+Input files are the featureCounts files for **WCGNA_preprocessing_ComBat_seq_vst_table.R**
+
+Input from last script , you will also need so an info file for trait associated experiment (csv format with sample name and associated phenotype defined by a score). 
+
+Depending if it single or multi cultivar experiment : **WGCNA_network_building_exploration.R** or **WGCNA_consensus_network_building_exploration.R**)
 
 To run **WGCNA_consensus_network_building_exploration.R**, you will need to source **function.R**
 
-The modules obtained from WGCNA can be visualized with **go_seq_modules.R**. We reduce the number of gene per module using a threshold on the ModuleMembership.
+The modules obtained from WGCNA can be visualized with **go_seq_modules.R**. We reduce the number of gene per module using a threshold on the ModuleMembership. You will also need some files containing association between genes and GO.
 
 If the genes present in modules are too loose **clust_analysis_for_multi_modules.py** can help to tighten the modules and reduce the background noise.
